@@ -1,0 +1,20 @@
+{
+  "name": "next-use-gpu-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=next-use-gpu && npm run build --workspace=shadcn-gpu",
+    "typecheck": "npm run typecheck --workspace=next-use-gpu && npm run typecheck --workspace=shadcn-gpu",
+    "test": "vitest run",
+    "green": "npm run build && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.7"
+  }
+}

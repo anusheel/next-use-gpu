@@ -1,0 +1,60 @@
+{
+  "name": "next-use-gpu",
+  "version": "0.1.0",
+  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL and SIMD WebAssembly in Next.js",
+  "license": "MIT",
+  "author": "Anusheel Bhushan",
+  "homepage": "https://next-use-gpu-preview.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anusheel/next-use-gpu.git",
+    "directory": "packages/next-use-gpu"
+  },
+  "keywords": [
+    "nextjs",
+    "webgpu",
+    "webassembly",
+    "wasm",
+    "simd",
+    "use-gpu",
+    "use-wasm",
+    "compiler",
+    "wgsl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "loader.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "default": "./dist/next.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime-client.d.ts",
+      "import": "./dist/runtime-client.js",
+      "default": "./dist/runtime-client.js"
+    },
+    "./loader": "./loader.cjs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "typescript": "^5.8.2"
+  }
+}
