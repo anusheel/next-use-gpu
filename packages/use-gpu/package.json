@@ -1,6 +1,6 @@
 {
   "name": "use-gpu",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, 128B Auto-SoA, PGO scratch slabs, and Apple Silicon Metal 4",
   "license": "MIT",
   "author": "Anusheel Bhushan",
