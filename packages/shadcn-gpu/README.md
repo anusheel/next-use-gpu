@@ -2,7 +2,12 @@
 
 68 ShadCN UI components for React and Next.js backed by `next-use-gpu`.
 
-Live gallery: https://next-use-gpu-preview.vercel.app
+Live demo: https://use-gpu-v2.vercel.app
+
+## What's new in v0.2.0
+
+- **`useGpuLookAhead()` React hook:** Pre-computes heavy ShadCN transitions (`DataTable`, `Chart`, `Calendar`, `Command`) on hover / touch-down (`bindTarget`) backed by a zero-malloc `PgoScratchSlab`, swapping in `<0.1 ms` on click and discarding misses in O(1).
+- Re-exports `AutoSoATable`, `PgoScratchSlab`, `WebGpuRankEngine`, `rankFilterSoA`, and `SpeculativeLookAhead` from `next-use-gpu@^0.2.0`.
 
 ## What is accelerated
 

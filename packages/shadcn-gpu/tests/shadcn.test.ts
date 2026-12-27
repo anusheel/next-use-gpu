@@ -358,4 +358,18 @@ describe("shadcn-gpu 68-component library", () => {
     expect(controlsIds).toHaveLength(2);
     expect(controlsIds[0]).not.toBe(controlsIds[1]);
   });
+
+  it("exports v0.2.0 look-ahead hook and Auto-SoA / PGO-Alloc primitives", () => {
+    expect(typeof ShadcnGpu.useGpuLookAhead).toBe("function");
+    expect(typeof ShadcnGpu.AutoSoATable).toBe("function");
+    expect(typeof ShadcnGpu.PgoScratchSlab).toBe("function");
+    expect(typeof ShadcnGpu.SpeculativeLookAhead).toBe("function");
+    expect(typeof ShadcnGpu.WebGpuRankEngine).toBe("function");
+    expect(typeof ShadcnGpu.rankFilterSoA).toBe("function");
+
+    const table = ShadcnGpu.AutoSoATable.synthetic(1024);
+    const res = ShadcnGpu.rankFilterSoA(table, { category: 3, weight: 1.35, topK: 10 });
+    expect(res.mallocs).toBe(0);
+    expect(res.topCount).toBeGreaterThan(0);
+  });
 });

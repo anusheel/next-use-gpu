@@ -1,5 +1,6 @@
 export * from "./ir.js";
 export * from "./allocator.js";
+export * from "./v2.js";
 export * from "./frontend.js";
 export * from "./auto.js";
 export * from "./codegen-wgsl.js";

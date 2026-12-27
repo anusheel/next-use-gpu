@@ -1,10 +1,10 @@
 {
   "name": "next-use-gpu",
-  "version": "0.1.0",
-  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL and SIMD WebAssembly in Next.js",
+  "version": "0.2.0",
+  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, 128B Auto-SoA, PGO scratch slabs, and Apple Silicon Metal 4",
   "license": "MIT",
   "author": "Anusheel Bhushan",
-  "homepage": "https://next-use-gpu-preview.vercel.app",
+  "homepage": "https://use-gpu-v2.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anusheel/next-use-gpu.git",
@@ -27,6 +27,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "native",
     "loader.cjs",
     "README.md",
     "LICENSE"

@@ -1,5 +1,21 @@
 export { cn, composeEventHandlers } from "./utils.js";
 export {
+  useControllableState,
+  useGpuLookAhead,
+  useHydrated,
+  type GpuLookAheadTargetProps,
+} from "./hooks.js";
+export {
+  AutoSoATable,
+  PgoScratchSlab,
+  SpeculativeLookAhead,
+  WebGpuRankEngine,
+  rankFilterSoA,
+  type LookAheadStats,
+  type RankFilterOptions,
+  type RankFilterResult,
+} from "next-use-gpu";
+export {
   SHADCN_KERNEL_NAMES,
   SHADCN_KERNEL_SOURCE,
   encodeCommandQuery,

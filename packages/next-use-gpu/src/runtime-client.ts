@@ -13,6 +13,23 @@ import type { BufferParamIR, BufferTypeName, KernelIR, ParamIR } from "./ir.js";
 
 export { FrameBumpArena, GpuRingAllocator, ThreadSlabPool } from "./allocator.js";
 export type { ArenaStats, GpuRingSlice, GpuRingStats, SlabStats } from "./allocator.js";
+export {
+  AutoSoATable,
+  CACHE_LINE_BYTES,
+  L1_TILE_ROWS,
+  PgoScratchSlab,
+  SpeculativeLookAhead,
+  USE_GPU_V2_WGSL,
+  WebGpuRankEngine,
+  packRowFlags,
+  rankFilterSoA,
+  scoreSoARow,
+  type LookAheadStats,
+  type RankFilterOptions,
+  type RankFilterResult,
+  type ScratchSlabStats,
+  type SoARowInput,
+} from "./v2.js";
 
 // Optional numeric type aliases and runtime helpers compiled to WGSL and Wasm instructions.
 export type f32 = number;

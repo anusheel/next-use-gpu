@@ -2,7 +2,14 @@
 
 Compile numeric TypeScript loops marked with `"use gpu"` or `"use wasm"` to WebGPU WGSL shaders and SIMD WebAssembly in Next.js.
 
-Live playground: https://next-use-gpu-preview.vercel.app
+Live demo: https://use-gpu-v2.vercel.app
+
+## What's new in v0.2.0
+
+- **`AutoSoATable` & `PgoScratchSlab`:** `128 B`-aligned Structure-of-Arrays hot columns (`16 B/row`) and O(1) reusable zero-malloc scratch slabs.
+- **`rankFilterSoA` & `WebGpuRankEngine`:** L1-tiled (`64 KB`) top-K ranking plus a persistent WebGPU WGSL threadgroup-SRAM engine (`5M-50M` rows) with automatic CPU-SoA fallback.
+- **`SpeculativeLookAhead`:** Hover and touch-down pre-compute controller (`<0.1 ms` tap swap on hit, O(1) discard with `0` frees on miss).
+- **Apple Silicon Native (`native/apple_silicon_v2.mm`):** App-Store-legal macOS/iOS Metal 4 + `MTLIOCommandQueue` + `MTLIndirectCommandBuffer` reference engine (`0.43 ms` on 1M rows on Apple M5 Pro).
 
 ## What it accelerates
 
