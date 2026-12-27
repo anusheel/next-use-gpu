@@ -2,7 +2,7 @@
 
 Compile numeric TypeScript loops marked with `"use gpu"` or `"use wasm"` to WebGPU WGSL shaders and SIMD WebAssembly inside Next.js, with an optional 68-component ShadCN UI library (`shadcn-gpu`).
 
-Live demo: https://use-gpu-v2.vercel.app (v1 playground: https://next-use-gpu-preview.vercel.app)
+Live demo: https://use-gpu.vercel.app (v1 playground: https://next-use-gpu-preview.vercel.app)
 
 ## What's new in v0.2.0
 

@@ -2,7 +2,7 @@
 
 68 ShadCN UI components for React and Next.js backed by `next-use-gpu`.
 
-Live demo: https://use-gpu-v2.vercel.app
+Live demo: https://use-gpu.vercel.app
 
 ## What's new in v0.2.0
 

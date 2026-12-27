@@ -2,7 +2,7 @@
 
 Add `"use gpu"` to TypeScript and React/ShadCN hot loops to compile them to **WebGPU WGSL**, **SIMD WebAssembly**, **128B-aligned Auto-SoA**, **zero-malloc PGO scratch slabs**, and **Apple Silicon Metal 4**.
 
-- **Live interactive benchmark (Mac & iPhone):** https://use-gpu-v2.vercel.app
+- **Live interactive benchmark (Mac & iPhone):** https://use-gpu.vercel.app
 - **Source & native Metal 4 engine (MIT):** https://github.com/anusheel/next-use-gpu
 
 ## Install
@@ -56,7 +56,7 @@ export default withUseGpu({ reactStrictMode: true }, { auto: true });
 | + Metal 4 Zero-Copy + GPU `MTLIndirectCommandBuffer` | **`0.43 ms`** | **`22.2x`** | `2,317 Hz` headroom, `0` CPU draw calls |
 | + Touch/Hover Look-Ahead (`80 ms` tap window) | **`<0.1 ms` swap** | **pre-run** | `0.43 ms` pre-computed on press; miss discard `0` frees |
 
-Try the live 5M-50M row race (Standard ShadCN JS vs. Blood 0.0.24 Wasm vs. `"use gpu"`) on your own Mac or iPhone at **https://use-gpu-v2.vercel.app**.
+Try the live 5M-50M row race (Standard ShadCN JS vs. Blood 0.0.24 Wasm vs. `"use gpu"`) on your own Mac or iPhone at **https://use-gpu.vercel.app**.
 
 ## License
 

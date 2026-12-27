@@ -4,7 +4,7 @@
   "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, 128B Auto-SoA, PGO scratch slabs, and Apple Silicon Metal 4",
   "license": "MIT",
   "author": "Anusheel Bhushan",
-  "homepage": "https://use-gpu-v2.vercel.app",
+  "homepage": "https://use-gpu.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anusheel/next-use-gpu.git",

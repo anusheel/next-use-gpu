@@ -4,7 +4,7 @@
   "description": "68 ShadCN UI components for React and Next.js with WebGPU, Wasm SIMD, 128B Auto-SoA, and touch/hover speculative look-ahead",
   "license": "MIT",
   "author": "Anusheel Bhushan",
-  "homepage": "https://use-gpu-v2.vercel.app",
+  "homepage": "https://use-gpu.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anusheel/next-use-gpu.git",
