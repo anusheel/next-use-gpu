@@ -65,6 +65,8 @@ Standard Wasm wrappers allocate and copy JS typed arrays on every call, triggeri
 ## Install
 
 ```bash
+npm install use-gpu
+# or directly:
 npm install next-use-gpu shadcn-gpu
 ```
 
