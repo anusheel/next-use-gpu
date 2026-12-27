@@ -2,14 +2,18 @@ import { describe, expect, it } from "vitest";
 import {
   AutoSoATable,
   CACHE_LINE_BYTES,
+  NATIVE_BACKENDS,
   PgoScratchSlab,
   SpeculativeLookAhead,
   USE_GPU_V2_WGSL,
   WebGpuRankEngine,
+  compileKernelBundle,
+  emitCuda,
+  emitVulkanGlsl,
   packRowFlags,
   rankFilterSoA,
   scoreSoARow,
-} from "../src/v2.js";
+} from "../src/index.js";
 
 describe("next-use-gpu v0.2.0 primitives", () => {
   it("packs AoS objects into 128B-aligned AutoSoATable columns (16 B/row)", () => {
@@ -145,5 +149,65 @@ describe("next-use-gpu v0.2.0 primitives", () => {
     expect(res.matches).toBe(direct.matches);
     expect(Array.from(res.topIds)).toEqual(Array.from(direct.topIds));
     engine.destroy();
+  });
+
+  it("compiles 1D and 2D 'use gpu' kernels to NVIDIA CUDA C++ and Vulkan GLSL 450", () => {
+    const src = `
+      export function shockPrices(prices: Float32Array, beta: Float32Array, rows: i32, tick: f32): void {
+        "use gpu";
+        for (let i = 0; i < rows; i++) {
+          const shock = Math.sin(f32(i) * 0.017 + tick) * 0.008 * beta[i];
+          prices[i] = clamp(prices[i] * (1.0 + shock), 1.0, 2500.0);
+        }
+      }
+      export function blur2d(src: Float32Array, dst: Float32Array, w: i32, h: i32): void {
+        "use gpu";
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = y * w + x;
+            dst[idx] = src[idx] * 0.5;
+          }
+        }
+      }
+      export function sumSeq(arr: Float32Array, n: i32): f32 {
+        "use wasm";
+        let acc: f32 = 0.0;
+        for (let i = 0; i < n; i++) { acc += arr[i]; }
+        return acc;
+      }
+    `;
+
+    const bundle = compileKernelBundle(src, "bench.gpu.ts", { auto: false });
+    expect(bundle.kernels).toHaveLength(3);
+
+    const k1d = bundle.kernels[0]!;
+    expect(k1d.cuda).not.toBeNull();
+    expect(k1d.vulkan).not.toBeNull();
+    expect(k1d.cuda!.cuda).toContain('extern "C" __global__ void __launch_bounds__(256) shockPrices(');
+    expect(k1d.cuda!.cuda).toContain("float* __restrict__ buf_prices");
+    expect(k1d.cuda!.cuda).toContain("const float* __restrict__ buf_beta");
+    expect(k1d.cuda!.cuda).toContain("sinf(");
+    expect(k1d.cuda!.cuda).toContain("ug_clamp_f32(");
+
+    expect(k1d.vulkan!.glsl).toContain("#version 450");
+    expect(k1d.vulkan!.glsl).toContain("layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;");
+    expect(k1d.vulkan!.glsl).toContain("layout(std430, set = 0, binding = 0) buffer Block_0");
+    expect(k1d.vulkan!.glsl).toContain("layout(std430, set = 0, binding = 1) readonly buffer Block_1");
+    expect(k1d.vulkan!.glsl).toContain("layout(push_constant) uniform PushConstants");
+    expect(k1d.vulkan!.glsl).toContain("gl_GlobalInvocationID.x");
+
+    const k2d = bundle.kernels[1]!;
+    expect(k2d.cuda!.blockSize).toEqual([16, 16, 1]);
+    expect(k2d.cuda!.cuda).toContain("blockIdx.y * blockDim.y + threadIdx.y");
+    expect(k2d.vulkan!.workgroupSize).toEqual([16, 16, 1]);
+    expect(k2d.vulkan!.glsl).toContain("gl_GlobalInvocationID.y");
+
+    const kSeq = bundle.kernels[2]!;
+    expect(kSeq.cuda).toBeNull();
+    expect(kSeq.vulkan).toBeNull();
+    expect(() => emitCuda(kSeq.ir)).toThrow(/sequential/i);
+    expect(() => emitVulkanGlsl(kSeq.ir)).toThrow(/sequential/i);
+
+    expect(NATIVE_BACKENDS.map((b) => b.id)).toEqual(["webgpu", "wasm-simd", "metal", "cuda", "vulkan"]);
   });
 });

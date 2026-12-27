@@ -1,15 +1,14 @@
 # next-use-gpu
 
-Compile numeric TypeScript loops marked with `"use gpu"` or `"use wasm"` to WebGPU WGSL shaders and SIMD WebAssembly in Next.js.
+Compile numeric TypeScript loops marked with `"use gpu"` or `"use wasm"` to **WebGPU WGSL**, **SIMD WebAssembly**, **NVIDIA CUDA C++**, and **Vulkan GLSL 450** shaders in Next.js, Node, and native apps.
 
 Live demo: https://use-gpu.vercel.app
 
-## What's new in v0.2.0
+## What's new in v0.3.0
 
-- **`AutoSoATable` & `PgoScratchSlab`:** `128 B`-aligned Structure-of-Arrays hot columns (`16 B/row`) and O(1) reusable zero-malloc scratch slabs.
-- **`rankFilterSoA` & `WebGpuRankEngine`:** L1-tiled (`64 KB`) top-K ranking plus a persistent WebGPU WGSL threadgroup-SRAM engine (`5M-50M` rows) with automatic CPU-SoA fallback.
-- **`SpeculativeLookAhead`:** Hover and touch-down pre-compute controller (`<0.1 ms` tap swap on hit, O(1) discard with `0` frees on miss).
-- **Apple Silicon Native (`native/apple_silicon_v2.mm`):** App-Store-legal macOS/iOS Metal 4 + `MTLIOCommandQueue` + `MTLIndirectCommandBuffer` reference engine (`0.43 ms` on 1M rows on Apple M5 Pro).
+- **NVIDIA CUDA Compiler & Native Engine (`emitCuda()` + `native/cuda_v2.cu`):** Compiles `"use gpu"` TypeScript loops to `__global__` CUDA C++ kernels and ships a 5-layer NVIDIA CUDA ablation engine (warp-shuffle + shared-memory top-K, pinned async DMA / optional GPUDirect Storage `cuFileRead`, and CUDA Graphs replay).
+- **Cross-Vendor Vulkan 1.2 Compiler & Native Engine (`emitVulkanGlsl()` + `native/vulkan_v2.cpp` + `native/use_gpu_v2.comp`):** Compiles `"use gpu"` loops to `#version 450` Vulkan Compute shaders (`std430` SSBOs + push constants) and ships a Vulkan 1.2 compute engine targeting NVIDIA, AMD RDNA, Intel Arc, Qualcomm Adreno, and ARM Mali on Linux, Windows, and Android.
+- **5-Layer Hardware Primitives (`v0.2.0+`):** `AutoSoATable` (`128 B`-aligned, `16 B/row`), `PgoScratchSlab` (O(1) reset/discard, `0` mallocs), `rankFilterSoA`, `WebGpuRankEngine` (`5M-50M` rows), `SpeculativeLookAhead`, and Apple Silicon Metal 4 (`native/apple_silicon_v2.mm`).
 
 ## What it accelerates
 

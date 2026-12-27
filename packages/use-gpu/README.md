@@ -1,9 +1,19 @@
 # use-gpu
 
-Add `"use gpu"` to TypeScript and React/ShadCN hot loops to compile them to **WebGPU WGSL**, **SIMD WebAssembly**, **128B-aligned Auto-SoA**, **zero-malloc PGO scratch slabs**, and **Apple Silicon Metal 4**.
+Add `"use gpu"` to TypeScript and React/shadcn/ui hot loops to compile them to **WebGPU WGSL**, **SIMD WebAssembly**, **NVIDIA CUDA C++**, **Vulkan GLSL 450**, **128B-aligned Auto-SoA**, **zero-malloc PGO scratch slabs**, and **Apple Metal 4**.
 
-- **Live interactive benchmark (Mac & iPhone):** https://use-gpu.vercel.app
-- **Source & native Metal 4 engine (MIT):** https://github.com/anusheel/next-use-gpu
+- **Live interactive benchmark (Mac, iPhone, Windows, Linux, Android):** https://use-gpu.vercel.app
+- **Source & native Metal 4 / CUDA / Vulkan engines (MIT):** https://github.com/anusheel/next-use-gpu
+
+## Supported Hardware & Backends (v0.3.0)
+
+| Backend | OS / Runtime | Hardware | Source / API |
+| :--- | :--- | :--- | :--- |
+| **WebGPU WGSL** | Chrome, Safari 26+, Edge, Firefox | Apple Silicon, NVIDIA, AMD, Intel, Adreno, Mali | `gpu()`, `WebGpuRankEngine`, `emitWgsl()` |
+| **Wasm SIMD128 / Relaxed FMA** | All Browsers, Node.js, Edge | Any ARM64 / x86_64 CPU (auto fallback) | `wasm()`, `emitWasm()`, `probeDevice()` |
+| **Apple Metal 4** | macOS, iOS | Apple Silicon (`M1`-`M5`, A-series) | `native/apple_silicon_v2.mm` |
+| **NVIDIA CUDA** | Linux, Windows | NVIDIA GPUs (`sm_60+` through Blackwell) | `emitCuda()`, `native/cuda_v2.cu` |
+| **Vulkan 1.2 Compute** | Linux, Windows, Android | NVIDIA, AMD RDNA, Intel Arc, Adreno, Mali | `emitVulkanGlsl()`, `native/vulkan_v2.cpp` + `.comp` |
 
 ## Install
 

@@ -1,7 +1,7 @@
 {
   "name": "use-gpu",
-  "version": "0.2.2",
-  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, 128B Auto-SoA, PGO scratch slabs, and Apple Silicon Metal 4",
+  "version": "0.3.0",
+  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, NVIDIA CUDA, Vulkan GLSL, 128B Auto-SoA, PGO scratch slabs, and Apple Metal 4",
   "license": "MIT",
   "author": "Anusheel Bhushan",
   "homepage": "https://use-gpu.vercel.app",
@@ -19,6 +19,8 @@
     "nextjs",
     "shadcn",
     "metal",
+    "cuda",
+    "vulkan",
     "wgsl"
   ],
   "type": "module",
@@ -53,6 +55,6 @@
     }
   },
   "dependencies": {
-    "next-use-gpu": "^0.2.0"
+    "next-use-gpu": "^0.3.0"
   }
 }

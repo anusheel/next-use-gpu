@@ -1,4 +1,6 @@
 import { analyzeModuleAuto, type AutoDecision } from "./auto.js";
+import { emitCuda } from "./codegen-cuda.js";
+import { emitVulkanGlsl } from "./codegen-vulkan.js";
 import { emitWasm, type WasmCodegenOptions } from "./codegen-wasm.js";
 import { emitWgsl } from "./codegen-wgsl.js";
 import type { DeviceProfile } from "./probe.js";
@@ -28,10 +30,15 @@ export function compileKernelBundle(
     relaxedSimd: opts.relaxedSimd ?? opts.deviceProfile?.wasmRelaxedSimd ?? false,
     unrollFactor: opts.unrollFactor ?? opts.deviceProfile?.recommendedUnroll ?? 1,
   };
-  const kernels: CompiledKernelArtifact[] = compiledKernels.map((ir) => ({
-    ir,
-    wasm: emitWasm(ir, wasmOpts),
-    wgsl: ir.dispatch.kind !== "sequential" ? emitWgsl(ir) : null,
-  }));
+  const kernels: CompiledKernelArtifact[] = compiledKernels.map((ir) => {
+    const parallel = ir.dispatch.kind !== "sequential";
+    return {
+      ir,
+      wasm: emitWasm(ir, wasmOpts),
+      wgsl: parallel ? emitWgsl(ir) : null,
+      cuda: parallel ? emitCuda(ir) : null,
+      vulkan: parallel ? emitVulkanGlsl(ir) : null,
+    };
+  });
   return { kernels, decisions };
 }

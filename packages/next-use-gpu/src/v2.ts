@@ -8,6 +8,58 @@
 export const CACHE_LINE_BYTES = 128;
 export const L1_TILE_ROWS = 4096; // 4096 * 16B = 64 KB hot working set (fits inside 128 KB Apple Silicon L1d)
 
+export interface NativeBackendDescriptor {
+  id: "metal" | "cuda" | "vulkan" | "webgpu" | "wasm-simd";
+  label: string;
+  targets: string[];
+  hardware: string;
+  source: string;
+  dma: string;
+}
+
+export const NATIVE_BACKENDS: readonly NativeBackendDescriptor[] = [
+  {
+    id: "webgpu",
+    label: "WebGPU WGSL",
+    targets: ["Chrome", "Safari 26+", "Edge", "Firefox"],
+    hardware: "Apple Silicon, NVIDIA, AMD, Intel, Qualcomm Adreno, ARM Mali",
+    source: "USE_GPU_V2_WGSL / emitWgsl()",
+    dma: "Resident GPUBuffer + multi-pass streaming",
+  },
+  {
+    id: "wasm-simd",
+    label: "WebAssembly SIMD128 / Relaxed FMA",
+    targets: ["All Browsers", "Node.js", "Edge Workers"],
+    hardware: "Any ARM64 / x86_64 CPU (automatic fallback)",
+    source: "emitWasm()",
+    dma: "Linear memory resident arena",
+  },
+  {
+    id: "metal",
+    label: "Apple Metal 4",
+    targets: ["macOS", "iOS"],
+    hardware: "Apple Silicon (M1-M5, A-series)",
+    source: "native/apple_silicon_v2.mm",
+    dma: "MTLIOCommandQueue (Flash -> Unified Memory)",
+  },
+  {
+    id: "cuda",
+    label: "NVIDIA CUDA",
+    targets: ["Linux", "Windows"],
+    hardware: "NVIDIA GPUs (Pascal sm_60+ through Blackwell)",
+    source: "native/cuda_v2.cu / emitCuda()",
+    dma: "Pinned cudaHostAlloc / GPUDirect Storage (cuFileRead)",
+  },
+  {
+    id: "vulkan",
+    label: "Vulkan 1.2 Compute",
+    targets: ["Linux", "Windows", "Android"],
+    hardware: "NVIDIA, AMD RDNA, Intel Arc, Qualcomm Adreno, ARM Mali",
+    source: "native/vulkan_v2.cpp + use_gpu_v2.comp / emitVulkanGlsl()",
+    dma: "Host-visible coherent / staging transfer queue",
+  },
+];
+
 export interface SoARowInput {
   id?: number;
   price: number;

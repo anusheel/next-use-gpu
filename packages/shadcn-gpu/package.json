@@ -1,6 +1,6 @@
 {
   "name": "shadcn-gpu",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "68 ShadCN UI components for React and Next.js with WebGPU, Wasm SIMD, 128B Auto-SoA, and touch/hover speculative look-ahead",
   "license": "MIT",
   "author": "Anusheel Bhushan",
@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "next-use-gpu": "^0.2.0",
+    "next-use-gpu": "^0.3.0",
     "tailwind-merge": "^3.0.1"
   },
   "peerDependencies": {

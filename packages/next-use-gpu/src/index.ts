@@ -4,6 +4,8 @@ export * from "./v2.js";
 export * from "./frontend.js";
 export * from "./auto.js";
 export * from "./codegen-wgsl.js";
+export * from "./codegen-cuda.js";
+export * from "./codegen-vulkan.js";
 export * from "./codegen-wasm.js";
 export * from "./probe.js";
 export * from "./runtime.js";

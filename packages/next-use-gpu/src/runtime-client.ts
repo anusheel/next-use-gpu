@@ -7,6 +7,8 @@ import {
   type GpuRingStats,
   type SlabStats,
 } from "./allocator.js";
+import type { CudaArtifact } from "./codegen-cuda.js";
+import type { VulkanGlslArtifact } from "./codegen-vulkan.js";
 import type { WasmArtifact } from "./codegen-wasm.js";
 import type { WgslArtifact } from "./codegen-wgsl.js";
 import type { BufferParamIR, BufferTypeName, KernelIR, ParamIR } from "./ir.js";
@@ -17,6 +19,7 @@ export {
   AutoSoATable,
   CACHE_LINE_BYTES,
   L1_TILE_ROWS,
+  NATIVE_BACKENDS,
   PgoScratchSlab,
   SpeculativeLookAhead,
   USE_GPU_V2_WGSL,
@@ -25,6 +28,7 @@ export {
   rankFilterSoA,
   scoreSoARow,
   type LookAheadStats,
+  type NativeBackendDescriptor,
   type RankFilterOptions,
   type RankFilterResult,
   type ScratchSlabStats,
@@ -124,6 +128,8 @@ export interface CompiledKernelArtifact {
   ir: KernelIR;
   wasm: WasmArtifact;
   wgsl: WgslArtifact | null;
+  cuda?: CudaArtifact | null;
+  vulkan?: VulkanGlslArtifact | null;
 }
 
 const asBytes = (v: TypedArray): Uint8Array => new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
