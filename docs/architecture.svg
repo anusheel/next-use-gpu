@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1120" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAFAFB"/>
+    </linearGradient>
+    <linearGradient id="blueSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <linearGradient id="violetSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+    <linearGradient id="mintSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#F0FDF4"/>
+    </linearGradient>
+    <linearGradient id="accentPill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0A0A0A" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'SFMono-Regular', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; }
+      .title { font-size: 17px; font-weight: 600; fill: #0A0A0A; letter-spacing: -0.02em; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #71717A; }
+      .stageTag { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; }
+      .cardTitle { font-size: 13px; font-weight: 600; fill: #0A0A0A; letter-spacing: -0.01em; }
+      .cardSub { font-size: 11.5px; font-weight: 400; fill: #52525B; }
+      .codeTxt { font-size: 11px; font-weight: 500; }
+      .pillTxt { font-size: 10.5px; font-weight: 500; }
+      .smallMuted { font-size: 10.5px; font-weight: 400; fill: #71717A; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="649" rx="20" fill="url(#bgGrad)" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="28" y="22" width="104" height="24" rx="12" fill="#0A0A0A"/>
+  <text x="80" y="38" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#FFFFFF">next-use-gpu</text>
+  <text x="146" y="39" class="sans title">Compile Once, Serve Per-Device Wasm, Execute with Zero-Lock Memory</text>
+  <line x1="28" y1="60" x2="1092" y2="60" stroke="#F0F0F2" stroke-width="1"/>
+
+  <!-- ==================== STAGE 1: BUILD TIME ==================== -->
+  <rect x="28" y="74" width="1064" height="150" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="44" y="88" width="126" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="107" y="102.5" text-anchor="middle" class="sans stageTag" fill="#1D4ED8">01 · BUILD TIME</text>
+  <text x="182" y="103" class="sans subtitle">next build (Webpack / Turbopack) or zero-config gpu() / wasm()</text>
+
+  <!-- 1A: Plain TypeScript -->
+  <rect x="44" y="122" width="236" height="86" rx="12" fill="#FAFAFB" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="60" y="144" class="sans cardTitle">Plain TypeScript</text>
+  <rect x="60" y="153" width="204" height="42" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="70" y="170" class="mono codeTxt" fill="#2563EB">"use gpu"<tspan fill="#71717A">; // or "use wasm"</tspan></text>
+  <text x="70" y="186" class="mono" font-size="10" font-weight="500" fill="#3F3F46">for (let i=0; i&lt;n; i++) y[i]*=k;</text>
+
+  <!-- Arrow 1A -> 1B -->
+  <line x1="280" y1="165" x2="316" y2="165" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+
+  <!-- 1B: Compiler -->
+  <rect x="322" y="122" width="250" height="86" rx="12" fill="url(#blueSoft)" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="338" y="144" class="sans cardTitle">TypeScript-to-IR Compiler</text>
+  <text x="338" y="162" class="sans cardSub">Infers i32 / f32 types &amp; loop bounds</text>
+  <text x="338" y="179" class="sans cardSub">Vectorizes elementwise, reduction &amp; scan</text>
+  <text x="338" y="196" class="sans cardSub">Hoists bounds checks, validates Wasm</text>
+
+  <!-- Fork Arrows 1B -> 1C (top WGSL + bottom 7 Wasm targets) -->
+  <path d="M 572 150 C 594 150, 594 139, 616 139" stroke="#2563EB" stroke-width="1.5" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 572 178 C 594 178, 594 185, 616 185" stroke="#7C3AED" stroke-width="1.5" fill="none" marker-end="url(#arrowViolet)"/>
+
+  <!-- 1C Top: WebGPU WGSL -->
+  <rect x="622" y="118" width="454" height="38" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="634" y="126" width="84" height="22" rx="6" fill="#EFF6FF"/>
+  <text x="676" y="140.5" text-anchor="middle" class="mono pillTxt" fill="#1D4ED8">kernel.wgsl</text>
+  <text x="730" y="141" class="sans cardSub"><tspan font-weight="600" fill="#0A0A0A">WebGPU Compute Shader</tspan>  (1D / 2D @compute workgroups)</text>
+
+  <!-- 1C Bottom: 7 Wasm Binaries -->
+  <rect x="622" y="162" width="454" height="48" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="634" y="179" class="sans" font-size="11.5" font-weight="600" fill="#0A0A0A">7 Hardware-Tuned Wasm Binaries</text>
+  <text x="824" y="179" class="sans smallMuted">(compiled ahead of time)</text>
+  <!-- Mini pills -->
+  <rect x="634" y="186" width="60" height="18" rx="5" fill="#F4F4F5"/>
+  <text x="664" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#52525B">scalar-u1</text>
+  <rect x="699" y="186" width="68" height="18" rx="5" fill="#EFF6FF"/>
+  <text x="733" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#1D4ED8">simd128-u1</text>
+  <rect x="772" y="186" width="68" height="18" rx="5" fill="#EFF6FF"/>
+  <text x="806" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#1D4ED8">simd128-u2</text>
+  <rect x="845" y="186" width="68" height="18" rx="5" fill="#EFF6FF"/>
+  <text x="879" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#1D4ED8">simd128-u4</text>
+  <rect x="918" y="186" width="48" height="18" rx="5" fill="#F5F3FF"/>
+  <text x="942" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#6D28D9">fma-u1</text>
+  <rect x="971" y="186" width="48" height="18" rx="5" fill="#F5F3FF"/>
+  <text x="995" y="198.5" text-anchor="middle" class="mono" font-size="9.5" fill="#6D28D9">fma-u2</text>
+  <rect x="1024" y="186" width="44" height="18" rx="5" fill="url(#accentPill)"/>
+  <text x="1046" y="198.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#FFFFFF">fma-u4</text>
+
+  <!-- Connector Stage 1 -> Stage 2 -->
+  <line x1="560" y1="224" x2="560" y2="245" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrowViolet)"/>
+
+  <!-- ==================== STAGE 2: BROWSER PROBE & DELIVERY ==================== -->
+  <rect x="28" y="250" width="1064" height="148" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="44" y="264" width="166" height="22" rx="11" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="127" y="278.5" text-anchor="middle" class="sans stageTag" fill="#6D28D9">02 · DEVICE SELECTION</text>
+  <text x="222" y="279" class="sans subtitle">Runs once in the user's browser (~10-15 ms, cached in localStorage). Downloads only the matching binary.</text>
+
+  <!-- 2A: Hardware Probe -->
+  <rect x="44" y="298" width="286" height="84" rx="12" fill="url(#violetSoft)" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="60" y="320" class="sans cardTitle">Runtime Hardware Probe</text>
+  <text x="60" y="338" class="sans cardSub">1. WebAssembly.validate() SIMD &amp; FMA check</text>
+  <text x="60" y="355" class="sans cardSub">2. CPU core count &amp; vector width test</text>
+  <text x="60" y="372" class="sans cardSub">3. WebGPU adapter availability check</text>
+
+  <!-- Routing Curves 2A -> 2B -->
+  <path d="M 330 322 C 362 322, 362 313, 392 313" stroke="#7C3AED" stroke-width="1.5" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M 330 336 C 362 336, 362 336, 392 336" stroke="#7C3AED" stroke-width="1.5" fill="none" marker-end="url(#arrowViolet)"/>
+  <path d="M 330 350 C 362 350, 362 359, 392 359" stroke="#2563EB" stroke-width="1.5" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 330 364 C 362 364, 362 380, 392 380" stroke="#94A3B8" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+
+  <!-- 2B: 4 Device-to-Binary Rows (clean 2x2 grid? No, 4 crisp horizontal bars!) -->
+  <!-- Row 1 -->
+  <rect x="398" y="300" width="678" height="19" rx="6" fill="#F5F3FF"/>
+  <text x="410" y="313" class="sans" font-size="11" font-weight="600" fill="#0A0A0A">Apple Silicon (M-series) / Desktop AVX2 &amp; AVX-512</text>
+  <text x="742" y="313" class="mono" font-size="10.5" font-weight="600" fill="#6D28D9">relaxed-fma-u4.wasm</text>
+  <text x="904" y="313" class="sans" font-size="10.5" fill="#52525B">16 floats / iter · FMA</text>
+  <rect x="1028" y="302.5" width="42" height="14" rx="7" fill="url(#accentPill)"/>
+  <text x="1049" y="312.5" text-anchor="middle" class="sans" font-size="9" font-weight="600" fill="#FFFFFF">MAX</text>
+
+  <!-- Row 2 -->
+  <rect x="398" y="323" width="678" height="19" rx="6" fill="#FAFAFB"/>
+  <text x="410" y="336" class="sans" font-size="11" font-weight="600" fill="#0A0A0A">iPhone / iPad Safari &amp; Mobile Chrome</text>
+  <text x="742" y="336" class="mono" font-size="10.5" font-weight="600" fill="#6D28D9">relaxed-fma-u1.wasm</text>
+  <text x="904" y="336" class="sans" font-size="10.5" fill="#52525B">4 floats / iter · FMA</text>
+
+  <!-- Row 3 -->
+  <rect x="398" y="346" width="678" height="19" rx="6" fill="#EFF6FF"/>
+  <text x="410" y="359" class="sans" font-size="11" font-weight="600" fill="#0A0A0A">Older Intel / AMD / Snapdragon Laptops</text>
+  <text x="742" y="359" class="mono" font-size="10.5" font-weight="600" fill="#1D4ED8">simd128-u2.wasm</text>
+  <text x="904" y="359" class="sans" font-size="10.5" fill="#52525B">8 floats / iter · SIMD128</text>
+
+  <!-- Row 4 -->
+  <rect x="398" y="369" width="678" height="19" rx="6" fill="#F4F4F5"/>
+  <text x="410" y="382" class="sans" font-size="11" font-weight="600" fill="#52525B">Legacy Browsers &amp; Restricted WebViews</text>
+  <text x="742" y="382" class="mono" font-size="10.5" font-weight="600" fill="#52525B">scalar-u1.wasm</text>
+  <text x="904" y="382" class="sans" font-size="10.5" fill="#71717A">1 float / iter · Universal</text>
+
+  <!-- Connector Stage 2 -> Stage 3 -->
+  <line x1="560" y1="398" x2="560" y2="419" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGray)"/>
+
+  <!-- ==================== STAGE 3: BROWSER EXECUTION & THREAD-AWARE ALLOCATOR ==================== -->
+  <rect x="28" y="424" width="1064" height="202" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="44" y="438" width="246" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="167" y="452.5" text-anchor="middle" class="sans stageTag" fill="#047857">03 · PER-THREAD MEMORY ALLOCATOR</text>
+  <text x="302" y="453" class="sans subtitle">Isolated Wasm linear memory per thread: zero cross-thread locks, zero per-frame JS copies.</text>
+
+  <!-- Left: Isolated Per-Thread Wasm Memory Layout (Thread 0..N) -->
+  <!-- Subtle stacked cards behind Thread 0 to represent Thread 1..N -->
+  <rect x="56" y="476" width="684" height="134" rx="12" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="50" y="472" width="684" height="134" rx="12" fill="#FAFAFB" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="44" y="468" width="684" height="134" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+
+  <text x="60" y="490" class="sans cardTitle">WasmKernelRuntime (Thread 0 .. Thread N)</text>
+  <rect x="546" y="475" width="166" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="629" y="488.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#047857">0 locks · -99.4% mallocs</text>
+
+  <!-- Visual Segmented Linear Memory Bar -->
+  <rect x="60" y="502" width="652" height="36" rx="8" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
+  <!-- Segment 1: Reusable Memory Pool (75% width) -->
+  <rect x="62" y="504" width="468" height="32" rx="6" fill="url(#mintSoft)" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="74" y="518" class="sans" font-size="11" font-weight="600" fill="#065F46">Reusable Memory Pool (ThreadSlabPool · 28 MiB)</text>
+  <text x="74" y="531" class="mono" font-size="9.5" fill="#047857">Size buckets: 4KB · 16KB · 64KB · 256KB · 1MB · 4MB · 8MB</text>
+  <!-- Segment 2: Scratch Buffer (25% width) -->
+  <rect x="534" y="504" width="176" height="32" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="544" y="518" class="sans" font-size="11" font-weight="600" fill="#92400E">Scratch Buffer (4 MiB)</text>
+  <text x="544" y="531" class="mono" font-size="9.5" fill="#B45309">FrameBumpArena · O(1) reset</text>
+
+  <!-- Two clean explanation callouts under the bar -->
+  <rect x="60" y="546" width="388" height="44" rx="8" fill="#FAFAFB" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="72" y="563" class="sans" font-size="11" font-weight="600" fill="#0A0A0A">Zero-Copy Resident Buffers (WasmResidentBuffer)</text>
+  <text x="72" y="579" class="sans smallMuted">Datasets stay inside Wasm memory across frames (no JS memcpy or GC)</text>
+
+  <rect x="458" y="546" width="254" height="44" rx="8" fill="#FAFAFB" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="470" y="563" class="sans" font-size="11" font-weight="600" fill="#0A0A0A">Per-Call Local Scratch</text>
+  <text x="470" y="579" class="sans smallMuted">Single bump pointer, zeroed on exit</text>
+
+  <!-- Right: WebGPU Ring Buffer Card -->
+  <rect x="758" y="468" width="318" height="134" rx="12" fill="url(#blueSoft)" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="774" y="490" class="sans cardTitle">WebGPU Ring Buffer (Optional GPU)</text>
+  <text x="774" y="507" class="sans cardSub">Used when dispatching .wgsl shaders</text>
+
+  <!-- 3 GPU Ring Lanes -->
+  <rect x="774" y="518" width="286" height="20" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="784" y="531.5" class="mono" font-size="10" font-weight="600" fill="#1D4ED8">READ RING</text>
+  <text x="866" y="531.5" class="sans" font-size="10.5" fill="#52525B">Input arrays uploaded in place</text>
+
+  <rect x="774" y="543" width="286" height="20" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="784" y="556.5" class="mono" font-size="10" font-weight="600" fill="#7C3AED">RW RING</text>
+  <text x="866" y="556.5" class="sans" font-size="10.5" fill="#52525B">Output storage buffers reused</text>
+
+  <rect x="774" y="568" width="286" height="20" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="784" y="581.5" class="mono" font-size="10" font-weight="600" fill="#059669">UNIFORMS</text>
+  <text x="866" y="581.5" class="sans" font-size="10.5" fill="#52525B">Scalar args packed per dispatch</text>
+</svg>

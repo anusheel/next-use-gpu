@@ -1,0 +1,60 @@
+{
+  "name": "use-gpu",
+  "version": "0.3.0",
+  "description": "Compile 'use gpu' and 'use wasm' TypeScript loops to WebGPU WGSL, SIMD WebAssembly, NVIDIA CUDA, Vulkan GLSL, 128B Auto-SoA, PGO scratch slabs, and Apple Metal 4",
+  "license": "MIT",
+  "author": "Anusheel Bhushan",
+  "homepage": "https://use-gpu.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anusheel/next-use-gpu.git",
+    "directory": "packages/use-gpu"
+  },
+  "keywords": [
+    "use-gpu",
+    "webgpu",
+    "webassembly",
+    "wasm",
+    "simd",
+    "nextjs",
+    "shadcn",
+    "metal",
+    "cuda",
+    "vulkan",
+    "wgsl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "runtime.js",
+    "runtime.d.ts",
+    "next.js",
+    "next.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./runtime": {
+      "types": "./runtime.d.ts",
+      "import": "./runtime.js",
+      "default": "./runtime.js"
+    },
+    "./next": {
+      "types": "./next.d.ts",
+      "import": "./next.js",
+      "default": "./next.js"
+    }
+  },
+  "dependencies": {
+    "next-use-gpu": "^0.3.0"
+  }
+}

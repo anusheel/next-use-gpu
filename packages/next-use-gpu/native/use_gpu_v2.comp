@@ -1,0 +1,88 @@
+#version 450
+// use-gpu: Cross-vendor Vulkan 1.2 Compute shader (NVIDIA, AMD RDNA, Intel Arc, Adreno, Mali).
+// Fused Auto-SoA filter + score + 256-thread workgroup SRAM top-1 & match-count reduction.
+// Compile: glslc -O use_gpu_v2.comp -o use_gpu_v2.spv
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(std430, set = 0, binding = 0) readonly buffer PricesBuf { float prices[]; };
+layout(std430, set = 0, binding = 1) readonly buffer DeltasBuf { float deltas[]; };
+layout(std430, set = 0, binding = 2) readonly buffer FlagsBuf  { uint  flags[];  };
+layout(std430, set = 0, binding = 3) readonly buffer IdsBuf    { uint  ids[];    };
+layout(std430, set = 0, binding = 4) writeonly buffer BlockScoresBuf { float blockScores[]; };
+layout(std430, set = 0, binding = 5) writeonly buffer BlockIdsBuf    { uint  blockIds[];    };
+layout(std430, set = 0, binding = 6) buffer MatchCountBuf { uint outMatchCount; };
+layout(std430, set = 0, binding = 7) writeonly buffer IndirectDrawBuf {
+    uint vertexCount;
+    uint instanceCount;
+    uint firstVertex;
+    uint firstInstance;
+} indirectDraw;
+
+layout(push_constant) uniform Params {
+    uint  n;
+    uint  catMask;
+    uint  idOffset;
+    float weight;
+    uint  visibleCount;
+} pc;
+
+shared uint  shMatch[256];
+shared float shScore[256];
+shared uint  shId[256];
+
+void main() {
+    uint ltid = gl_LocalInvocationID.x;
+    uint tgid = gl_WorkGroupID.x;
+    uint base = (tgid * 256u + ltid) * 4u;
+
+    float bestS = -1e30;
+    uint  bestId = 0xFFFFFFFFu;
+    uint  localMatches = 0u;
+
+    for (uint k = 0u; k < 4u; k++) {
+        uint idx = base + k;
+        if (idx < pc.n) {
+            uint fl = flags[idx];
+            if ((fl & 1u) != 0u && ((fl >> 1u) & 0xFu) == pc.catMask) {
+                localMatches++;
+                float d = deltas[idx];
+                float s = prices[idx] * (1.0 + d * pc.weight) + abs(d) * 25.0;
+                if (s > bestS) {
+                    bestS = s;
+                    bestId = ids[idx] + pc.idOffset;
+                }
+            }
+        }
+    }
+
+    shMatch[ltid] = localMatches;
+    shScore[ltid] = bestS;
+    shId[ltid]    = bestId;
+    barrier();
+
+    for (uint s = 128u; s > 0u; s >>= 1u) {
+        if (ltid < s) {
+            shMatch[ltid] += shMatch[ltid + s];
+            if (shScore[ltid + s] > shScore[ltid]) {
+                shScore[ltid] = shScore[ltid + s];
+                shId[ltid]    = shId[ltid + s];
+            }
+        }
+        barrier();
+    }
+
+    if (ltid == 0u) {
+        if (shMatch[0] > 0u) {
+            atomicAdd(outMatchCount, shMatch[0]);
+        }
+        blockScores[tgid] = shScore[0];
+        blockIds[tgid]    = shId[0];
+        // Populate VkDrawIndirectCommand on GPU (equivalent to Metal ICB draw command)
+        if (tgid == 0u) {
+            indirectDraw.vertexCount   = 4u;
+            indirectDraw.instanceCount = pc.visibleCount;
+            indirectDraw.firstVertex   = 0u;
+            indirectDraw.firstInstance = 0u;
+        }
+    }
+}
